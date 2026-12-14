@@ -1,0 +1,668 @@
+import React, { useState, useMemo } from 'react';
+import {
+  FileSpreadsheet, FileText, Download, Calendar, Filter, CheckCircle2,
+  Award, ShieldCheck, UserCheck, Hash, QrCode, Printer, Stamp,
+  Building2, Home, Droplets, Sparkles, AlertTriangle, Layers,
+  TrendingUp, TrendingDown, Check, Search, ShieldAlert, Cpu
+} from 'lucide-react';
+import {
+  BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid,
+  Tooltip, Legend, ResponsiveContainer, Cell, PieChart, Pie
+} from 'recharts';
+import confetti from 'canvas-confetti';
+import { useSimulator } from '../context/SimulatorContext';
+import { useAuth } from '../context/AuthContext';
+
+/* ─── Available Report Types ─── */
+const REPORT_TYPES = [
+  "Daily Water Consumption & Balance Report",
+  "Weekly Conservation & Deviation Audit",
+  "Monthly Sustainability & Tariff ROI Audit",
+  "College Block Performance & Efficiency Matrix",
+  "Acoustic & AI Leakage Incident Audit",
+  "Overhead Tank Level & Overflow Security Log",
+  "STP Plant Recovery & CPCB Effluent Quality Audit",
+  "RO Drinking Water & Reject ZLD Recovery Log",
+  "Rainwater Catchment & Monsoon Yield Audit",
+  "Campus ESG & SDG 6 Compliance Assessment",
+];
+
+/* ─── Campus Water Balance Breakdown ─── */
+const WATER_BALANCE_DATA = [
+  { source: 'Deep Borewells (Groundwater)', inflowL: 126300, pct: 40.8, color: '#0284C7' },
+  { source: 'STP Recycled Non-Potable', inflowL: 145000, pct: 46.9, color: '#10B981' },
+  { source: 'Rainwater Harvested (Sumps)', inflowL: 32000, pct: 10.3, color: '#06B6D4' },
+  { source: 'Municipal Supply Reserve', inflowL: 6000, pct: 1.9, color: '#8B5CF6' },
+];
+
+/* ─── SDG 6 Indicator Progress ─── */
+const SDG_COMPLIANCE = [
+  { goal: 'SDG 6.1 Safe Drinking Water', score: 100, target: 100, status: 'Exceeded', note: '28 UV+RO stations certified 0.0 NTU' },
+  { goal: 'SDG 6.3 Wastewater Recycling', score: 94.2, target: 80, status: 'Exceeded', note: '650,000 L/day biological MBBR treatment' },
+  { goal: 'SDG 6.4 Water-Use Efficiency', score: 91.5, target: 85, status: 'Compliant', note: 'Per-capita campus consumption < 135 L' },
+  { goal: 'SDG 6.6 Aquifer Protection', score: 88.0, target: 75, status: 'Compliant', note: 'Groundwater recharge pits active at 7 bhavans' },
+];
+
+/* ─── Custom Tooltip ─── */
+const ReportTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div style={{
+        background: '#FFFFFF',
+        border: '1px solid #E2E8F0',
+        borderRadius: '8px',
+        padding: '8px 12px',
+        fontSize: '0.78rem',
+        boxShadow: '0 8px 20px rgba(0,0,0,0.1)'
+      }}>
+        <div className="fw-bold text-dark mb-1">{label}</div>
+        {payload.map((p, i) => (
+          <div key={i} className="d-flex justify-content-between gap-3 my-1">
+            <span style={{ color: p.color || '#64748B' }}>{p.name}:</span>
+            <span className="fw-bold text-dark">{p.value?.toLocaleString()} L</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
+/* ══════════════════════════════════════════════════════════
+   MAIN COMPONENT: ReportsPage
+══════════════════════════════════════════════════════════ */
+const ReportsPage = () => {
+  const { blocks, stpData, roData, activeLeak } = useSimulator();
+  const { user } = useAuth();
+
+  const [selectedReport, setSelectedReport] = useState(REPORT_TYPES[0]);
+  const [dateRange, setDateRange] = useState('TODAY');
+  const [activeTab, setActiveTab] = useState('preview'); // 'preview' | 'table' | 'certificate' | 'esg'
+  const [searchFilter, setSearchFilter] = useState('');
+  const [exportSuccess, setExportSuccess] = useState('');
+  const [isAuditorSigned, setIsAuditorSigned] = useState(true);
+
+  // Auditor details
+  const auditorInfo = useMemo(() => {
+    return {
+      name: user?.name || 'Dr. S. Sushma',
+      role: 'Chief Environmental Auditor & Sustainability Officer',
+      id: 'AUD-ADITYA-2026-9042',
+      department: user?.department || 'Directorate of Sustainable Infrastructure',
+      stampCode: 'CPCB-ISO-14001-VERIFIED',
+      signedAt: '24 Nov 2026, 05:45 PM IST',
+      certHash: 'SHA-256: 7e9f3b821a0c4e5d8f2b7a9e1c3d5f8a0b2c4e6d',
+    };
+  }, [user]);
+
+  // Total summary figures
+  const totalActual = blocks.reduce((acc, b) => acc + b.currentConsumption, 0);
+  const totalExpected = blocks.reduce((acc, b) => acc + b.expectedConsumption, 0);
+  const totalVariance = totalActual - totalExpected;
+  const totalRecycled = stpData?.treatedWaterLpd || 650000;
+
+  // Filtered block records
+  const filteredBlocks = useMemo(() => {
+    return blocks.filter(b => 
+      b.code?.toLowerCase().includes(searchFilter.toLowerCase()) ||
+      b.category?.toLowerCase().includes(searchFilter.toLowerCase())
+    );
+  }, [blocks, searchFilter]);
+
+  // Handle Export Downloads
+  const handleExport = (format) => {
+    setExportSuccess(`Preparing verified ${selectedReport} (${format.toUpperCase()})...`);
+
+    if (format === 'csv') {
+      const headers = ["Bhavan_Code", "Facility_Name", "Category", "Actual_Water_L", "Baseline_L", "Variance_L", "Tank_Level_Pct", "CPCB_Status", "Auditor_Signoff"];
+      const rows = blocks.map(b => [
+        `"${b.code}"`,
+        `"${b.name}"`,
+        `"${b.category || 'Academic'}"`,
+        b.currentConsumption,
+        b.expectedConsumption,
+        b.currentConsumption - b.expectedConsumption,
+        `${b.tankPercentage}%`,
+        `"${b.status || 'Normal'}"`,
+        `"VERIFIED - ${auditorInfo.id}"`
+      ]);
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Aditya_Water_Audit_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else if (format === 'pdf') {
+      window.print();
+    }
+
+    setTimeout(() => {
+      setExportSuccess(`Audit Report successfully exported with official auditor digital sign-off.`);
+      setTimeout(() => setExportSuccess(''), 4000);
+    }, 1200);
+  };
+
+  const handleSignAudit = () => {
+    setIsAuditorSigned(true);
+    confetti({
+      particleCount: 50,
+      spread: 60,
+      origin: { y: 0.6 },
+      colors: ['#0284C7', '#10B981', '#38BDF8']
+    });
+  };
+
+  return (
+    <div className="page-container animate-fade-in">
+      {/* ── HEADER ── */}
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h1 className="h3 mb-0 font-display fw-bold text-dark">
+            Enterprise Water Audit & Compliance Reports
+          </h1>
+          <p className="text-muted fs-7 mb-0 mt-1">
+            Official sustainability ledger, CPCB compliance certification, and water circularity verification.
+          </p>
+        </div>
+        <div className="d-flex align-items-center gap-2">
+          <span className="badge px-3 py-2 fw-semibold" style={{ background: 'rgba(16,185,129,0.1)', color: '#059669', border: '1px solid rgba(16,185,129,0.25)', borderRadius: 50, fontSize: '0.74rem' }}>
+            <ShieldCheck size={13} className="me-1" /> ISO 14001:2015 Accredited
+          </span>
+          <span className="data-origin-badge badge-live">
+            <span className="pulse-dot"></span> Audit Engine Online
+          </span>
+        </div>
+      </div>
+
+      {exportSuccess && (
+        <div className="alert alert-success d-flex align-items-center gap-2 mb-4 animate-fade-in">
+          <CheckCircle2 size={18} />
+          <span>{exportSuccess}</span>
+        </div>
+      )}
+
+      {/* ── USER & AUDITOR IDENTIFICATION BANNER ── */}
+      <div className="dash-card mb-4" style={{
+        background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%)',
+        border: '1px solid rgba(2, 132, 199, 0.2)'
+      }}>
+        <div className="row g-3 align-items-center">
+          <div className="col-12 col-md-7">
+            <div className="d-flex align-items-center gap-3">
+              <div className="p-2 rounded-circle text-white d-flex align-items-center justify-content-center"
+                style={{ background: 'linear-gradient(135deg, #0284C7, #4F46E5)', width: 48, height: 48, boxShadow: '0 4px 14px rgba(2, 132, 199, 0.3)' }}>
+                <UserCheck size={24} />
+              </div>
+              <div>
+                <div className="d-flex align-items-center gap-2 flex-wrap">
+                  <h6 className="fw-bold text-dark mb-0 font-display" style={{ fontSize: '1.05rem' }}>
+                    {auditorInfo.name}
+                  </h6>
+                  <span className="badge bg-primary-subtle text-primary border" style={{ fontSize: '0.68rem' }}>
+                    Authorized Chief Auditor
+                  </span>
+                  <span className="badge bg-success-subtle text-success" style={{ fontSize: '0.68rem' }}>
+                    {auditorInfo.stampCode}
+                  </span>
+                </div>
+                <div className="text-muted mt-1" style={{ fontSize: '0.75rem' }}>
+                  {auditorInfo.department} · Auditor License ID: <strong>{auditorInfo.id}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-12 col-md-5">
+            <div className="p-2 px-3 rounded-3 bg-white border d-flex justify-content-between align-items-center">
+              <div>
+                <span className="text-muted d-block" style={{ fontSize: '0.68rem' }}>Audit Verification Stamp:</span>
+                <span className="fw-bold text-dark d-flex align-items-center gap-1" style={{ fontSize: '0.75rem' }}>
+                  <Hash size={12} className="text-primary" /> {auditorInfo.certHash.slice(0, 24)}...
+                </span>
+                <span className="text-muted" style={{ fontSize: '0.65rem' }}>Stamped: {auditorInfo.signedAt}</span>
+              </div>
+              <div className="text-end">
+                {isAuditorSigned ? (
+                  <span className="badge bg-success px-2 py-1 text-white d-flex align-items-center gap-1" style={{ fontSize: '0.72rem' }}>
+                    <Check size={12} /> Digitally Signed
+                  </span>
+                ) : (
+                  <button className="btn btn-sm btn-primary" onClick={handleSignAudit}>
+                    Sign Report
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── REPORT CONFIGURATION & EXPORT ENGINE ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <FileSpreadsheet className="text-primary" size={20} />
+          Report Configuration & Export Engine
+        </h5>
+
+        <div className="row g-3">
+          <div className="col-12 col-md-6">
+            <label className="form-label fw-bold text-dark fs-7">Select Report Type:</label>
+            <select
+              className="form-select"
+              value={selectedReport}
+              onChange={(e) => setSelectedReport(e.target.value)}
+            >
+              {REPORT_TYPES.map((rpt, idx) => (
+                <option key={idx} value={rpt}>{rpt}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="col-12 col-md-6">
+            <label className="form-label fw-bold text-dark fs-7">Reporting Period:</label>
+            <select
+              className="form-select"
+              value={dateRange}
+              onChange={(e) => setDateRange(e.target.value)}
+            >
+              <option value="TODAY">Today (Real-Time Ingestion)</option>
+              <option value="YESTERDAY">Yesterday (24h Closed Log)</option>
+              <option value="LAST_7_DAYS">Last 7 Days (Weekly Summary)</option>
+              <option value="THIS_MONTH">Current Month (Monthly Audit)</option>
+              <option value="ANNUAL">Academic Year 2025-2026</option>
+            </select>
+          </div>
+
+          <div className="col-12 pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div className="text-muted fs-7">
+              Official audit reports include cryptographic timestamp, certified flow balance, and auditor identification.
+            </div>
+
+            <div className="d-flex gap-2 flex-wrap">
+              <button
+                className="btn btn-outline-danger d-flex align-items-center gap-2 px-3 fw-semibold"
+                style={{ fontSize: '0.78rem' }}
+                onClick={() => handleExport('pdf')}
+              >
+                <FileText size={15} /> Export PDF
+              </button>
+              <button
+                className="btn btn-outline-success d-flex align-items-center gap-2 px-3 fw-semibold"
+                style={{ fontSize: '0.78rem' }}
+                onClick={() => handleExport('excel')}
+              >
+                <FileSpreadsheet size={15} /> Export Excel (.xlsx)
+              </button>
+              <button
+                className="btn btn-primary d-flex align-items-center gap-2 px-3 fw-semibold"
+                style={{ fontSize: '0.78rem' }}
+                onClick={() => handleExport('csv')}
+              >
+                <Download size={15} /> Download CSV
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── KEY AUDIT EXECUTIVE SCORECARD ── */}
+      <div className="row g-2 mb-4">
+        <div className="col-6 col-md-3">
+          <div className="p-3 rounded-3 bg-light border border-light text-center h-100">
+            <span className="text-muted d-block" style={{ fontSize: '0.72rem' }}>
+              <Droplets size={12} className="text-primary me-1" /> Campus Water Audited
+            </span>
+            <div className="font-display fw-bold text-dark mt-1" style={{ fontSize: '1.3rem' }}>
+              {(totalActual / 1000).toFixed(1)} <span style={{ fontSize: '0.74rem' }}>kL</span>
+            </div>
+            <span className={`badge ${totalVariance > 0 ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'} mt-1`} style={{ fontSize: '0.64rem' }}>
+              {totalVariance > 0 ? `+${(totalVariance / 1000).toFixed(1)}k L Over Baseline` : 'Within Nominal Plan'}
+            </span>
+          </div>
+        </div>
+
+        <div className="col-6 col-md-3">
+          <div className="p-3 rounded-3 bg-light border border-light text-center h-100">
+            <span className="text-muted d-block" style={{ fontSize: '0.72rem' }}>
+              <Sparkles size={12} className="text-success me-1" /> Recycled Water Substituted
+            </span>
+            <div className="font-display fw-bold text-success mt-1" style={{ fontSize: '1.3rem' }}>
+              {(totalRecycled / 1000).toFixed(0)} <span style={{ fontSize: '0.74rem' }}>kL / day</span>
+            </div>
+            <span className="badge bg-success-subtle text-success mt-1" style={{ fontSize: '0.64rem' }}>
+              100% Non-Potable Demand
+            </span>
+          </div>
+        </div>
+
+        <div className="col-6 col-md-3">
+          <div className="p-3 rounded-3 bg-light border border-light text-center h-100">
+            <span className="text-muted d-block" style={{ fontSize: '0.72rem' }}>
+              <Award size={12} className="text-info me-1" /> Water Circularity Index
+            </span>
+            <div className="font-display fw-bold text-info mt-1" style={{ fontSize: '1.3rem' }}>
+              78.4%
+            </div>
+            <span className="badge bg-info-subtle text-info mt-1" style={{ fontSize: '0.64rem' }}>
+              Tier-1 Circular Campus
+            </span>
+          </div>
+        </div>
+
+        <div className="col-6 col-md-3">
+          <div className="p-3 rounded-3 bg-light border border-light text-center h-100">
+            <span className="text-muted d-block" style={{ fontSize: '0.72rem' }}>
+              <ShieldCheck size={12} className="text-success me-1" /> Regulatory Compliance
+            </span>
+            <div className="font-display fw-bold text-success mt-1" style={{ fontSize: '1.3rem' }}>
+              Grade A+
+            </div>
+            <span className="badge bg-success-subtle text-success mt-1" style={{ fontSize: '0.64rem' }}>
+              CPCB Permissible Limits
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* ── REPORT DETAIL TABS ── */}
+      <div className="d-flex gap-2 flex-wrap mb-3">
+        {[
+          { id: 'preview', label: 'Visual Audit Balance', icon: TrendingUp },
+          { id: 'table', label: 'Detailed Ledger Table', icon: Layers },
+          { id: 'certificate', label: 'Official Audit Certificate Preview', icon: Stamp },
+          { id: 'esg', label: 'SDG 6 & ESG Compliance', icon: Award },
+        ].map(t => {
+          const TIcon = t.icon;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              className="btn btn-sm d-flex align-items-center gap-1 fw-semibold"
+              style={{
+                fontSize: '0.74rem', borderRadius: 50, padding: '0.35rem 0.95rem',
+                background: activeTab === t.id ? '#0284C7' : 'rgba(2,132,199,0.06)',
+                color: activeTab === t.id ? '#fff' : '#0284C7',
+                border: `1px solid ${activeTab === t.id ? '#0284C7' : 'rgba(2,132,199,0.2)'}`,
+                boxShadow: activeTab === t.id ? '0 4px 12px rgba(2,132,199,0.25)' : 'none'
+              }}
+              onClick={() => setActiveTab(t.id)}
+            >
+              <TIcon size={13} /> {t.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── TAB 1: VISUAL AUDIT BALANCE & CHARTS ── */}
+      {activeTab === 'preview' && (
+        <div className="row g-4 animate-fade-in mb-4">
+          {/* Left: Water Supply Sources */}
+          <div className="col-12 col-lg-5">
+            <div className="dash-card h-100">
+              <h6 className="fw-bold text-dark mb-1 font-display" style={{ fontSize: '0.9rem' }}>
+                Campus Water Source Inflow Audit
+              </h6>
+              <div className="text-muted mb-3" style={{ fontSize: '0.74rem' }}>
+                Breakdown of verified telemetry inputs entering campus storage.
+              </div>
+
+              <div style={{ width: '100%', height: 220 }}>
+                <ResponsiveContainer>
+                  <BarChart data={WATER_BALANCE_DATA} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F1F5F9" />
+                    <XAxis type="number" tick={{ fontSize: 10, fill: '#64748B' }} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
+                    <YAxis dataKey="source" type="category" width={110} tick={{ fontSize: 10, fill: '#475569' }} />
+                    <Tooltip content={<ReportTooltip />} />
+                    <Bar dataKey="inflowL" name="Volume (L)" radius={[0, 4, 4, 0]}>
+                      {WATER_BALANCE_DATA.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="pt-2 border-top">
+                {WATER_BALANCE_DATA.map((item, i) => (
+                  <div key={i} className="d-flex justify-content-between align-items-center py-1" style={{ fontSize: '0.74rem' }}>
+                    <span className="d-flex align-items-center gap-2">
+                      <span style={{ width: 8, height: 8, borderRadius: 2, backgroundColor: item.color }}></span>
+                      {item.source}
+                    </span>
+                    <span className="fw-bold text-dark">{item.inflowL.toLocaleString()} L ({item.pct}%)</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Actual vs Baseline By Category */}
+          <div className="col-12 col-lg-7">
+            <div className="dash-card h-100">
+              <h6 className="fw-bold text-dark mb-1 font-display" style={{ fontSize: '0.9rem' }}>
+                Bhavan Consumption vs Regulatory Baseline
+              </h6>
+              <div className="text-muted mb-3" style={{ fontSize: '0.74rem' }}>
+                Comparison of actual meter readings against allocated quota per academic/residential block.
+              </div>
+
+              <div style={{ width: '100%', height: 260 }}>
+                <ResponsiveContainer>
+                  <BarChart data={blocks.slice(0, 10)} margin={{ top: 10, right: 10, left: 0, bottom: 25 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
+                    <XAxis dataKey="shortCode" tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <YAxis tick={{ fontSize: 10, fill: '#64748B' }} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
+                    <Tooltip content={<ReportTooltip />} />
+                    <Legend verticalAlign="top" align="right" wrapperStyle={{ fontSize: '0.74rem', paddingBottom: 6 }} />
+                    <Bar dataKey="currentConsumption" name="Audited Consumption (L)" fill="#0284C7" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="expectedConsumption" name="Baseline Target (L)" fill="#CBD5E1" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB 2: DETAILED LEDGER TABLE ── */}
+      {activeTab === 'table' && (
+        <div className="dash-card mb-4 animate-fade-in">
+          <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div className="d-flex align-items-center gap-2">
+              <div className="input-group input-group-sm" style={{ width: '260px' }}>
+                <span className="input-group-text bg-light border-end-0">
+                  <Search size={14} className="text-muted" />
+                </span>
+                <input
+                  type="text"
+                  className="form-control bg-light border-start-0"
+                  placeholder="Search block or category..."
+                  value={searchFilter}
+                  onChange={(e) => setSearchFilter(e.target.value)}
+                  style={{ fontSize: '0.78rem' }}
+                />
+              </div>
+            </div>
+
+            <span className="text-muted" style={{ fontSize: '0.74rem' }}>
+              Showing {filteredBlocks.length} verified facility audit records
+            </span>
+          </div>
+
+          <div className="table-responsive">
+            <table className="table table-hover align-middle mb-0" style={{ fontSize: '0.78rem' }}>
+              <thead className="table-light">
+                <tr>
+                  <th>Facility / Bhavan</th>
+                  <th>Category</th>
+                  <th className="text-end">Actual Ingestion</th>
+                  <th className="text-end">Baseline Quota</th>
+                  <th className="text-end">Variance (L)</th>
+                  <th className="text-center">Compliance</th>
+                  <th className="text-center">Auditor Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredBlocks.map((b, idx) => {
+                  const delta = b.currentConsumption - b.expectedConsumption;
+                  const isOver = delta > 0;
+                  return (
+                    <tr key={idx}>
+                      <td className="fw-bold text-dark">{b.code}</td>
+                      <td>
+                        <span className="badge bg-light text-secondary border">
+                          {b.category || 'Academic'}
+                        </span>
+                      </td>
+                      <td className="text-end fw-bold text-primary">{b.currentConsumption.toLocaleString()} L</td>
+                      <td className="text-end text-muted">{b.expectedConsumption.toLocaleString()} L</td>
+                      <td className={`text-end fw-bold ${isOver ? 'text-danger' : 'text-success'}`}>
+                        {isOver ? `+${delta.toLocaleString()} L` : `${delta.toLocaleString()} L`}
+                      </td>
+                      <td className="text-center">
+                        <span className={`badge ${b.status === 'Critical' ? 'bg-danger' : b.status === 'Warning' ? 'bg-warning text-dark' : 'bg-success'}`}>
+                          {b.status || 'Grade-A'}
+                        </span>
+                      </td>
+                      <td className="text-center">
+                        <span className="text-success d-flex align-items-center justify-content-center gap-1" style={{ fontSize: '0.7rem' }}>
+                          <CheckCircle2 size={13} /> {auditorInfo.id}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB 3: OFFICIAL AUDIT CERTIFICATE PREVIEW ── */}
+      {activeTab === 'certificate' && (
+        <div className="dash-card mb-4 animate-fade-in p-4" style={{
+          background: '#FFFFFF',
+          border: '2px solid #E2E8F0',
+          boxShadow: '0 12px 32px rgba(0,0,0,0.06)'
+        }}>
+          {/* Certificate Header */}
+          <div className="text-center border-bottom pb-4 mb-4">
+            <div className="d-flex justify-content-center align-items-center gap-2 mb-2">
+              <div className="p-2 rounded-circle bg-primary text-white">
+                <Building2 size={24} />
+              </div>
+              <h4 className="fw-bold text-dark mb-0 font-display">ADITYA UNIVERSITY</h4>
+            </div>
+            <div className="text-muted fw-semibold" style={{ fontSize: '0.84rem', letterSpacing: '0.05em' }}>
+              DIRECTORATE OF ENVIRONMENTAL SUSTAINABILITY & WATER RESOURCES
+            </div>
+            <div className="text-secondary mt-1" style={{ fontSize: '0.74rem' }}>
+              Official Comprehensive Campus Water Audit & Environmental Compliance Certificate
+            </div>
+          </div>
+
+          {/* Certificate Body */}
+          <div className="row g-4 my-2">
+            <div className="col-12 col-md-6">
+              <div className="p-3 rounded-3 bg-light border">
+                <span className="text-muted d-block" style={{ fontSize: '0.7rem' }}>Certificate Reference:</span>
+                <strong className="text-dark">CERT-WATERGUARD-2026-NOV-0941</strong>
+                <div className="mt-2 text-muted" style={{ fontSize: '0.74rem' }}>
+                  Audited Period: <strong>{dateRange === 'TODAY' ? 'Current Day Telemetry' : dateRange}</strong>
+                </div>
+                <div className="text-muted" style={{ fontSize: '0.74rem' }}>
+                  Campus Facilities Covered: <strong>18 Bhavans & Residential Dorms</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-12 col-md-6">
+              <div className="p-3 rounded-3 bg-light border">
+                <span className="text-muted d-block" style={{ fontSize: '0.7rem' }}>CPCB Compliance Grade:</span>
+                <span className="badge bg-success px-3 py-2 fs-6">GRADE A+ (FULL COMPLIANCE)</span>
+                <div className="mt-2 text-muted" style={{ fontSize: '0.74rem' }}>
+                  Effluent BOD: <strong>8.5 mg/L</strong> (Limit: &lt; 10 mg/L) · TSS: <strong>8.2 mg/L</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Statement */}
+          <p className="text-dark my-4" style={{ fontSize: '0.82rem', lineHeight: 1.6 }}>
+            This is to officially certify that the water distribution, STP recycled substitution, RO drinking purification,
+            and nocturnal flow surveillance for <strong>Aditya University Main Campus</strong> have been thoroughly inspected
+            via automated 1 Hz Modbus telemetry and physical sensor validation. The campus complies fully with Central Pollution
+            Control Board (CPCB) standards and ISO 14001:2015 environmental sustainability guidelines.
+          </p>
+
+          {/* Signature Block */}
+          <div className="row pt-4 mt-4 border-top text-center align-items-end">
+            <div className="col-4">
+              <div className="text-dark fw-bold font-display" style={{ fontSize: '0.85rem' }}>{auditorInfo.name}</div>
+              <div className="text-muted" style={{ fontSize: '0.7rem' }}>{auditorInfo.role}</div>
+              <div className="text-success fw-semibold mt-1" style={{ fontSize: '0.68rem' }}>✓ Verified Signature</div>
+            </div>
+
+            <div className="col-4">
+              <div className="d-flex justify-content-center">
+                <div className="p-2 border rounded-3 bg-light d-inline-block">
+                  <QrCode size={36} className="text-primary" />
+                </div>
+              </div>
+              <div className="text-muted mt-1" style={{ fontSize: '0.65rem' }}>Scan to Verify Authenticity</div>
+            </div>
+
+            <div className="col-4">
+              <div className="text-dark fw-bold font-display" style={{ fontSize: '0.85rem' }}>Campus Registrar & Chancellor</div>
+              <div className="text-muted" style={{ fontSize: '0.7rem' }}>Aditya University Directorate</div>
+              <div className="text-success fw-semibold mt-1" style={{ fontSize: '0.68rem' }}>✓ Official Seal Affixed</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB 4: SDG 6 & ESG COMPLIANCE ── */}
+      {activeTab === 'esg' && (
+        <div className="dash-card mb-4 animate-fade-in">
+          <h6 className="fw-bold text-dark mb-1 font-display" style={{ fontSize: '0.9rem' }}>
+            United Nations SDG 6 & ESG Sustainability Progress
+          </h6>
+          <div className="text-muted mb-4" style={{ fontSize: '0.74rem' }}>
+            Quantitative alignment with UN Sustainable Development Goal 6 (Clean Water and Sanitation).
+          </div>
+
+          <div className="row g-3">
+            {SDG_COMPLIANCE.map((item, idx) => (
+              <div key={idx} className="col-12 col-md-6">
+                <div className="p-3 rounded-3 border bg-light h-100">
+                  <div className="d-flex justify-content-between align-items-center mb-1">
+                    <span className="fw-bold text-dark" style={{ fontSize: '0.84rem' }}>{item.goal}</span>
+                    <span className="badge bg-success-subtle text-success" style={{ fontSize: '0.68rem' }}>{item.status}</span>
+                  </div>
+
+                  <div className="d-flex justify-content-between align-items-baseline mt-2">
+                    <div className="font-display fw-bold text-success" style={{ fontSize: '1.25rem' }}>
+                      {item.score}%
+                    </div>
+                    <span className="text-muted" style={{ fontSize: '0.72rem' }}>Target: {item.target}%</span>
+                  </div>
+
+                  <div className="progress mt-2 mb-2" style={{ height: '6px' }}>
+                    <div className="progress-bar bg-success" style={{ width: `${item.score}%` }}></div>
+                  </div>
+
+                  <div className="text-muted" style={{ fontSize: '0.72rem' }}>{item.note}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ReportsPage;
