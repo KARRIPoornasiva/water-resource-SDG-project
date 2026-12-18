@@ -614,6 +614,10 @@ h1, h2, h3, h4, h5, h6, .font-display {
 /*              AI MODELS HUB                          */
 /* ═══════════════════════════════════════════════════ */
 .ai-hub-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
   border: 1px solid rgba(186, 230, 253, 0.5);
   border-radius: var(--radius-lg);
@@ -622,6 +626,115 @@ h1, h2, h3, h4, h5, h6, .font-display {
   position: relative;
   overflow: hidden;
   transition: all 0.3s var(--ease-smooth);
+}
+
+.ai-hub-card .row > [class*="col-"],
+.ai-campus-chart-card {
+  min-width: 0;
+}
+
+.ai-campus-analysis {
+  padding: 1rem;
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.035), rgba(20, 184, 166, 0.045));
+}
+
+.ai-campus-chart-card {
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+}
+
+.ai-demographic-chart {
+  height: 190px;
+  max-width: 100%;
+  position: relative;
+}
+
+.ai-demographic-total {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.ai-demographic-total strong {
+  color: #0F172A;
+  font-size: 1.18rem;
+  line-height: 1.2;
+}
+
+.ai-demographic-total span {
+  color: #64748B;
+  font-size: 0.66rem;
+}
+
+.ai-demographic-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.75rem;
+}
+
+.ai-demographic-legend-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.67rem;
+}
+
+.ai-demographic-legend-item > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-demographic-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ai-demand-chart {
+  height: 205px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-demand-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.ai-demand-insight {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.65rem;
+  border-radius: 0.65rem;
+  background: #F8FAFC;
+  font-size: 0.67rem;
+}
+
+.ai-demand-insight strong {
+  grid-column: 2;
+  color: #0F172A;
+  font-size: 0.72rem;
+}
+
+.ai-demand-insight > span:last-child {
+  grid-column: 3;
+  grid-row: 1 / span 2;
 }
 
 .ai-hub-card::before {
@@ -635,6 +748,8 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 .ai-model-tab {
+  min-width: 0;
+  overflow: hidden;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
@@ -682,6 +797,25 @@ h1, h2, h3, h4, h5, h6, .font-display {
   border-radius: var(--radius-md);
   padding: 1.5rem;
   backdrop-filter: blur(8px);
+}
+
+@media (max-width: 575px) {
+  .ai-hub-card {
+    padding: 1rem;
+  }
+
+  .ai-campus-analysis,
+  .ai-campus-chart-card {
+    padding: 0.8rem;
+  }
+
+  .ai-demographic-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-demand-insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ═══════════════════════════════════════════════════ */
