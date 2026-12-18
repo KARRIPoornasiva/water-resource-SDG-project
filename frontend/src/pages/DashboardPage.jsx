@@ -7,7 +7,6 @@ import {
   ArrowRight,
   TrendingDown,
   Layers,
-  Cpu,
   Gauge,
   Activity,
   Waves,
@@ -97,6 +96,9 @@ const DashboardPage = ({ onOpenSimulator }) => {
 
   return (
     <div className="page-container">
+      {/* ── AI Intelligence Hub & Audit Analysis ──────────── */}
+      <AIModelsHub />
+
       {/* ── Premium Hero Banner ───────────────────────────── */}
       <div className="dashboard-hero animate-fade-in">
         <div className="d-flex flex-wrap justify-content-between align-items-start gap-3 position-relative" style={{ zIndex: 2 }}>
@@ -165,16 +167,6 @@ const DashboardPage = ({ onOpenSimulator }) => {
 
       {/* ── KPI Cards Grid ────────────────────────────────── */}
       <KpiCards />
-
-      {/* ── Section Divider: AI Intelligence ──────────────── */}
-      <div className="section-divider">
-        <Cpu size={14} className="text-muted" />
-        <span className="section-divider-label">AI Intelligence Hub</span>
-        <div className="section-divider-line"></div>
-      </div>
-
-      {/* ── Multi-AI Model Hub ────────────────────────────── */}
-      <AIModelsHub />
 
       {/* ── Section Divider: Leak Detection ───────────────── */}
       <div className="section-divider">
