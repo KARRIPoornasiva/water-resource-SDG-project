@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { 
   Droplet, 
   Sparkles, 
@@ -44,6 +44,10 @@ const DashboardPage = ({ onOpenSimulator }) => {
     rainwaterData,
     stpData
   } = useSimulator();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   const now = new Date();
   const greeting = now.getHours() < 12 ? 'Good Morning' : now.getHours() < 17 ? 'Good Afternoon' : 'Good Evening';
