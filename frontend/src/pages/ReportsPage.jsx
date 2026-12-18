@@ -247,6 +247,21 @@ const ReportsPage = () => {
         </div>
       </div>
 
+      {/* ── 1.1 BACKGROUND ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <Building2 className="text-primary" size={20} />
+          1.1 Background
+        </h5>
+        <p className="text-dark mb-0" style={{ fontSize: '0.82rem', lineHeight: 1.75 }}>
+          Aditya University is situated in Surampalem, Andhra Pradesh and serves as a premier hub for
+          technical and professional education. Operating an extensive infrastructure including multiple
+          academic blocks, residential hostels, dining halls, and sprawling landscapes requires a highly
+          complex water distribution network. To ensure long-term environmental and economic
+          sustainability, a formal assessment of this network has been conducted.
+        </p>
+      </div>
+
       {/* ── USER & AUDITOR IDENTIFICATION BANNER ── */}
       <div className="dash-card mb-4" style={{
         background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%)',

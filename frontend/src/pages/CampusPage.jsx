@@ -22,7 +22,8 @@ const CampusPage = () => {
             College Campus Infrastructure Overview
           </h1>
           <p className="text-muted fs-7 mb-0 mt-1">
-            Complete topology of college academic blocks, laboratory wings, administrative sectors, and utilities.
+            Aditya University, Surampalem — complete topology of academic blocks, residential hostels,
+            dining halls, administrative sectors, landscaped areas, and water distribution utilities.
           </p>
         </div>
         <span className="data-origin-badge badge-live">
