@@ -1,6 +1,7 @@
 import React from 'react';
 import { Drill, Zap, DollarSign, Activity, BatteryCharging, ArrowDown, Droplet } from 'lucide-react';
 import { useSimulator } from '../context/SimulatorContext';
+import { CAMPUS_AUDIT_PROFILE } from '../services/mockData';
 
 const BorewellsPage = () => {
   const { borewells } = useSimulator();
@@ -23,6 +24,16 @@ const BorewellsPage = () => {
         <span className="data-origin-badge badge-live">
           <span className="pulse-dot"></span> Energy & Flow Sensors
         </span>
+      </div>
+
+      <div className="alert alert-primary d-flex align-items-start gap-2 mb-4" role="note">
+        <Droplet size={18} className="mt-1 flex-shrink-0" />
+        <div style={{ fontSize: '0.82rem', lineHeight: 1.6 }}>
+          <strong>Campus audit baseline:</strong> groundwater is the primary supply source, with an estimated
+          operational requirement of {CAMPUS_AUDIT_PROFILE.baselineDemandLitresPerDay.toLocaleString()} L/day
+          ({(CAMPUS_AUDIT_PROFILE.baselineDemandLitresPerDay / 1000000).toFixed(2)} MLD). The well cards below
+          show their individual telemetry readings.
+        </div>
       </div>
 
       {/* Summary KPI Cards */}

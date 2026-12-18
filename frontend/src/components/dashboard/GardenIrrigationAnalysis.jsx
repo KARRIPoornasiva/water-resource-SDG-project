@@ -8,6 +8,7 @@ import {
   Clock, ShieldCheck, Sparkles, Sliders, ArrowUpRight
 } from 'lucide-react';
 import { useSimulator } from '../../context/SimulatorContext';
+import { CAMPUS_AUDIT_PROFILE } from '../../services/mockData';
 
 /* ─── Clear, simple data for the 3 campus garden zones ─── */
 const GARDEN_ZONES_DATA = [
@@ -142,6 +143,18 @@ const GardenIrrigationAnalysis = () => {
           >
             Today's Sprinkler Timings
           </button>
+        </div>
+      </div>
+
+      <div className="alert alert-success d-flex align-items-start gap-2 my-3" role="note">
+        <Trees size={18} className="mt-1 flex-shrink-0" />
+        <div style={{ fontSize: '0.78rem', lineHeight: 1.6 }}>
+          <strong>Peak dry-season audit estimate:</strong>{' '}
+          {CAMPUS_AUDIT_PROFILE.campusAreaAcres} acres × {CAMPUS_AUDIT_PROFILE.landscape.greenAreaPercentage}% green area
+          {' '}({CAMPUS_AUDIT_PROFILE.landscape.greenAreaSqMeters.toLocaleString()} m²) ×{' '}
+          {CAMPUS_AUDIT_PROFILE.landscape.evapotranspirationLitresPerSqMeterPerDay} L/m²/day = approximately{' '}
+          {(CAMPUS_AUDIT_PROFILE.landscapingDemandLitresPerDay / 1000000).toFixed(2)} MLD. This peak estimate is
+          distinct from the current garden telemetry shown below; treated wastewater reuse can help meet the demand.
         </div>
       </div>
 

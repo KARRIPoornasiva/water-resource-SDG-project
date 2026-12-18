@@ -14,6 +14,9 @@ const RESIDENTIAL_POPULATION =
   CAMPUS_DEMOGRAPHICS.hostelStaffAndStudents + CAMPUS_DEMOGRAPHICS.residentialFacultyFamilies;
 const INSTITUTIONAL_DEMAND_LPD = INSTITUTIONAL_POPULATION * 45;
 const RESIDENTIAL_DEMAND_LPD = RESIDENTIAL_POPULATION * 135;
+const CAMPUS_AREA_SQ_METERS = 180 * 4046.8564224;
+const LANDSCAPE_AREA_SQ_METERS = Math.round(CAMPUS_AREA_SQ_METERS * 0.35);
+const CALCULATED_LANDSCAPE_DEMAND_LPD = LANDSCAPE_AREA_SQ_METERS * 5;
 
 export const CAMPUS_AUDIT_PROFILE = {
   population: INSTITUTIONAL_POPULATION + RESIDENTIAL_POPULATION,
@@ -27,8 +30,15 @@ export const CAMPUS_AUDIT_PROFILE = {
     residentialDemandLitresPerDay: RESIDENTIAL_DEMAND_LPD,
   },
   baselineDemandLitresPerDay: INSTITUTIONAL_DEMAND_LPD + RESIDENTIAL_DEMAND_LPD,
+  campusAreaAcres: 180,
+  landscape: {
+    greenAreaPercentage: 35,
+    greenAreaSqMeters: LANDSCAPE_AREA_SQ_METERS,
+    evapotranspirationLitresPerSqMeterPerDay: 5,
+    calculatedPeakDemandLitresPerDay: CALCULATED_LANDSCAPE_DEMAND_LPD,
+  },
   wastewaterGenerationLitresPerDay: 1280000,
-  landscapingDemandLitresPerDay: 1270000,
+  landscapingDemandLitresPerDay: Math.round(CALCULATED_LANDSCAPE_DEMAND_LPD / 10000) * 10000,
   auditedSinkPoints: 210,
   campusBuildingCount: 17,
   stpCapacityLitresPerDay: 1250000,

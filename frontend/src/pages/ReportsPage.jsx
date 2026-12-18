@@ -376,6 +376,51 @@ const ReportsPage = () => {
         </div>
       </div>
 
+      {/* ── CHAPTER 3: WATER SOURCES AND SUPPLY ANALYSIS ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <Droplets className="text-primary" size={20} />
+          Chapter 3: Water Sources and Supply Analysis
+        </h5>
+
+        <section className="mb-4">
+          <h6 className="fw-bold text-dark">3.1 Groundwater Extraction</h6>
+          <p className="text-muted mb-0" style={{ fontSize: '0.78rem', lineHeight: 1.75 }}>
+            Groundwater extraction is the campus’s primary water source. Based on the calculated operational
+            demand, the borewell infrastructure is estimated to pump approximately{' '}
+            <strong>{(CAMPUS_AUDIT_PROFILE.baselineDemandLitresPerDay / 1000000).toFixed(2)} million liters per day</strong>
+            {' '}to sustain the campus population and related facilities.
+          </p>
+        </section>
+
+        <section className="pt-3 border-top">
+          <h6 className="fw-bold text-dark">3.2 Landscape and Horticulture Demand</h6>
+          <p className="text-muted mb-3" style={{ fontSize: '0.78rem', lineHeight: 1.75 }}>
+            Beyond human consumption, the {CAMPUS_AUDIT_PROFILE.campusAreaAcres}-acre campus maintains
+            substantial green cover. Using an estimated {CAMPUS_AUDIT_PROFILE.landscape.greenAreaPercentage}%
+            {' '}permeable green-area footprint and evapotranspiration of{' '}
+            {CAMPUS_AUDIT_PROFILE.landscape.evapotranspirationLitresPerSqMeterPerDay} liters per square meter per day
+            for a tropical climate, peak dry-season irrigation demand is approximately{' '}
+            <strong>{(CAMPUS_AUDIT_PROFILE.landscapingDemandLitresPerDay / 1000000).toFixed(2)} million liters per day</strong>.
+            {' '}This highlights the importance of treated-wastewater reuse.
+          </p>
+          <div className="row g-2">
+            {[
+              ['Estimated green area', `${CAMPUS_AUDIT_PROFILE.landscape.greenAreaSqMeters.toLocaleString()} m²`],
+              ['Calculated peak requirement', `${CAMPUS_AUDIT_PROFILE.landscape.calculatedPeakDemandLitresPerDay.toLocaleString()} L/day`],
+              ['Rounded audit estimate', `${CAMPUS_AUDIT_PROFILE.landscapingDemandLitresPerDay.toLocaleString()} L/day`],
+            ].map(([label, value]) => (
+              <div className="col-12 col-md-4" key={label}>
+                <div className="p-3 rounded-3 border bg-light h-100">
+                  <div className="text-muted" style={{ fontSize: '0.68rem' }}>{label}</div>
+                  <div className="fw-bold text-success font-display mt-1">{value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
       {/* ── USER & AUDITOR IDENTIFICATION BANNER ── */}
       <div className="dash-card mb-4" style={{
         background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%)',
