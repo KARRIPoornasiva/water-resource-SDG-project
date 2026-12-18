@@ -557,7 +557,7 @@ const BlockConsumptionBar = () => {
                     {collegeTotal.toLocaleString()} L
                   </div>
                   <div className="text-muted mt-1" style={{ fontSize: '0.72rem' }}>
-                    13 Bhavans, 145 lab sinks & 28 RO stations. Primary operational window: 08:30 AM to 04:30 PM.
+                    17 audited buildings, 210 sink points & 40 RO stations. Primary operational window: 08:30 AM to 04:30 PM.
                   </div>
                 </div>
 

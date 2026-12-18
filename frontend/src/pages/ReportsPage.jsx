@@ -262,6 +262,35 @@ const ReportsPage = () => {
         </p>
       </div>
 
+      {/* ── PRIMARY OBJECTIVES ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <ShieldCheck className="text-primary" size={20} />
+          Primary Objectives
+        </h5>
+        <p className="text-dark mb-3" style={{ fontSize: '0.82rem', lineHeight: 1.75 }}>
+          The primary objectives are to establish the operational water demand of the campus based on exact
+          demographics and BIS IS 1172 standards.
+        </p>
+        <div className="row g-3">
+          {[
+            'Catalog and map the end-use consumption points across all functional blocks.',
+            'Evaluate the efficiency of wastewater generation and treatment.',
+            'Establish actionable rainwater-harvesting recommendations based on the available structural plinth area.',
+            'Verify 25,650 campus occupants, 210 audited sink points, 1.60 MLD baseline demand, and 51,986 m² catchment area.',
+          ].map((objective, index) => (
+            <div className="col-12 col-md-6" key={objective}>
+              <div className="p-3 rounded-3 border bg-light h-100 d-flex gap-3 align-items-start">
+                <span className="badge bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" style={{ minWidth: 28, height: 28 }}>
+                  {index + 1}
+                </span>
+                <span className="text-dark" style={{ fontSize: '0.78rem', lineHeight: 1.65 }}>{objective}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ── USER & AUDITOR IDENTIFICATION BANNER ── */}
       <div className="dash-card mb-4" style={{
         background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%)',
