@@ -66,13 +66,13 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       <div className="sidebar-header">
         <div className="d-flex align-items-center gap-2 overflow-hidden">
           <div className="rounded-circle d-flex align-items-center justify-content-center" 
-               style={{ minWidth: '36px', height: '36px', background: 'linear-gradient(135deg, #0284C7, #06B6D4)' }}>
+              style={{ minWidth: '36px', height: '36px', background: 'linear-gradient(135deg, #0284C7, #06B6D4)' }}>
             <Droplet size={20} className="text-white fill-white" />
           </div>
           {!isCollapsed && (
             <div className="text-truncate">
               <div className="fw-bold text-white fs-6 lh-sm">Smart WaterGuard</div>
-              <div className="text-info fs-7" style={{ fontSize: '0.68rem', letterSpacing: '0.05em' }}>AI CAMPUS SUITE</div>
+              <div className="text-info fs-7" style={{ fontSize: '0.68rem', letterSpacing: '0.05em' }}>ADITYA UNIVERSITY</div>
             </div>
           )}
         </div>
