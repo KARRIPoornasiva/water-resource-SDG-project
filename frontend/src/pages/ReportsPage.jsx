@@ -44,6 +44,30 @@ const SDG_COMPLIANCE = [
   { goal: 'SDG 6.6 Aquifer Protection', score: 88.0, target: 75, status: 'Compliant', note: 'Groundwater recharge pits active at 7 bhavans' },
 ];
 
+const DEMOGRAPHIC_CHART_DATA = [
+  { name: 'Day scholars', value: CAMPUS_AUDIT_PROFILE.demographics.dayScholars, color: '#0284C7' },
+  { name: 'Commuting staff & faculty', value: CAMPUS_AUDIT_PROFILE.demographics.commutingStaffAndFaculty, color: '#06B6D4' },
+  { name: 'Hostel staff & students', value: CAMPUS_AUDIT_PROFILE.demographics.hostelStaffAndStudents, color: '#10B981' },
+  { name: 'Resident faculty families', value: CAMPUS_AUDIT_PROFILE.demographics.residentialFacultyFamilies, color: '#8B5CF6' },
+];
+
+const DEMAND_CHART_DATA = [
+  {
+    name: 'Institutional',
+    population: CAMPUS_AUDIT_PROFILE.demand.institutionalPopulation,
+    litresPerPerson: CAMPUS_AUDIT_PROFILE.demand.institutionalLitresPerCapitaPerDay,
+    demand: CAMPUS_AUDIT_PROFILE.demand.institutionalDemandLitresPerDay,
+    color: '#0284C7',
+  },
+  {
+    name: 'Residential',
+    population: CAMPUS_AUDIT_PROFILE.demand.residentialPopulation,
+    litresPerPerson: CAMPUS_AUDIT_PROFILE.demand.residentialLitresPerCapitaPerDay,
+    demand: CAMPUS_AUDIT_PROFILE.demand.residentialDemandLitresPerDay,
+    color: '#10B981',
+  },
+];
+
 /* ─── Custom Tooltip ─── */
 const ReportTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
@@ -175,6 +199,116 @@ const ReportsPage = () => {
           <span className="data-origin-badge badge-live">
             <span className="pulse-dot"></span> Audit Engine Online
           </span>
+        </div>
+      </div>
+
+      {/* ── CAMPUS DEMOGRAPHIC & WATER-DEMAND INTELLIGENCE ── */}
+      <div className="dash-card mb-4 overflow-hidden" style={{
+        border: '1px solid rgba(2, 132, 199, 0.18)',
+        background: 'linear-gradient(135deg, #F8FCFF 0%, #FFFFFF 55%, #F2FBF7 100%)'
+      }}>
+        <div className="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3 pb-3 border-bottom">
+          <div>
+            <div className="d-flex align-items-center gap-2 mb-1">
+              <div className="p-2 rounded-3 text-white d-flex align-items-center justify-content-center"
+                style={{ background: 'linear-gradient(135deg, #0284C7, #4F46E5)', width: 38, height: 38 }}>
+                <Cpu size={20} />
+              </div>
+              <div>
+                <h5 className="fw-bold text-dark mb-0 font-display">Campus Demographic &amp; Demand Intelligence</h5>
+                <span className="text-muted" style={{ fontSize: '0.72rem' }}>
+                  Visual summary of Sections 2.2–2.3 · BIS IS 1172 audit calculations
+                </span>
+              </div>
+            </div>
+          </div>
+          <span className="badge rounded-pill px-3 py-2" style={{
+            color: '#0369A1', background: 'rgba(2,132,199,0.08)', border: '1px solid rgba(2,132,199,0.18)',
+            fontSize: '0.7rem'
+          }}>
+            <ShieldCheck size={12} className="me-1" /> Audit profile · 25,650 people
+          </span>
+        </div>
+
+        <div className="row g-3">
+          <div className="col-12 col-lg-6">
+            <div className="p-3 rounded-3 bg-white border h-100">
+              <div className="d-flex justify-content-between align-items-center mb-1">
+                <h6 className="fw-bold text-dark mb-0">Population Composition</h6>
+                <span className="text-muted" style={{ fontSize: '0.68rem' }}>Total: {CAMPUS_AUDIT_PROFILE.population.toLocaleString()}</span>
+              </div>
+              <div style={{ width: '100%', height: 230 }}>
+                <ResponsiveContainer>
+                  <PieChart>
+                    <Pie
+                      data={DEMOGRAPHIC_CHART_DATA}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={55}
+                      outerRadius={88}
+                      paddingAngle={2}
+                    >
+                      {DEMOGRAPHIC_CHART_DATA.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} stroke="#FFFFFF" strokeWidth={2} />
+                      ))}
+                    </Pie>
+                    <Tooltip formatter={(value, name) => [`${Number(value).toLocaleString()} people`, name]} />
+                    <Legend verticalAlign="bottom" height={36} wrapperStyle={{ fontSize: '0.67rem' }} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="row g-2 mt-1">
+                {DEMOGRAPHIC_CHART_DATA.map((item) => (
+                  <div className="col-6" key={item.name}>
+                    <div className="d-flex align-items-center gap-2" style={{ fontSize: '0.7rem' }}>
+                      <span style={{ width: 8, height: 8, borderRadius: '50%', background: item.color, flexShrink: 0 }} />
+                      <span className="text-muted text-truncate">{item.name}</span>
+                      <strong className="text-dark ms-auto">{item.value.toLocaleString()}</strong>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="col-12 col-lg-6">
+            <div className="p-3 rounded-3 bg-white border h-100">
+              <div className="d-flex justify-content-between align-items-center mb-1">
+                <h6 className="fw-bold text-dark mb-0">Daily Demand by User Group</h6>
+                <span className="text-muted" style={{ fontSize: '0.68rem' }}>Litres/day</span>
+              </div>
+              <div style={{ width: '100%', height: 230 }}>
+                <ResponsiveContainer>
+                  <BarChart data={DEMAND_CHART_DATA} margin={{ top: 16, right: 12, left: 8, bottom: 4 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E8EEF5" />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: '#64748B' }}
+                      tickFormatter={(value) => `${(value / 1000).toFixed(0)}k`}
+                    />
+                    <Tooltip
+                      formatter={(value, _name, item) => [
+                        `${Number(value).toLocaleString()} L/day`,
+                        `${item.payload.population.toLocaleString()} people × ${item.payload.litresPerPerson} L/person/day`
+                      ]}
+                    />
+                    <Bar dataKey="demand" name="Daily demand" radius={[7, 7, 0, 0]} maxBarSize={64}>
+                      {DEMAND_CHART_DATA.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="d-flex justify-content-between align-items-center mt-2 p-3 rounded-3"
+                style={{ background: 'linear-gradient(90deg, rgba(2,132,199,0.08), rgba(16,185,129,0.08))' }}>
+                <span className="fw-semibold text-dark" style={{ fontSize: '0.78rem' }}>Total baseline demand</span>
+                <span className="fw-bold text-primary font-display">{CAMPUS_AUDIT_PROFILE.baselineDemandLitresPerDay.toLocaleString()} L/day</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
