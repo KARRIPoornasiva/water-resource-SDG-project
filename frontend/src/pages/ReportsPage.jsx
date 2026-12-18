@@ -334,6 +334,48 @@ const ReportsPage = () => {
         </div>
       </div>
 
+      {/* ── 2.3 OPERATIONAL WATER DEMAND ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <Droplets className="text-primary" size={20} />
+          2.3 Operational Water Demand
+        </h5>
+        <p className="text-muted mb-3" style={{ fontSize: '0.78rem', lineHeight: 1.7 }}>
+          Applying Bureau of Indian Standards IS 1172 to the established demographic profile gives the
+          daily water requirement for drinking, cooking, sanitation, and campus operations.
+        </p>
+        <div className="table-responsive">
+          <table className="table table-bordered align-middle mb-0" style={{ fontSize: '0.78rem' }}>
+            <thead className="table-light">
+              <tr>
+                <th scope="col">Demand Category</th>
+                <th scope="col" className="text-end">Population</th>
+                <th scope="col" className="text-end">BIS Allowance</th>
+                <th scope="col" className="text-end">Daily Demand</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Institutional (day scholars and commuting staff)</th>
+                <td className="text-end">{CAMPUS_AUDIT_PROFILE.demand.institutionalPopulation.toLocaleString()}</td>
+                <td className="text-end">{CAMPUS_AUDIT_PROFILE.demand.institutionalLitresPerCapitaPerDay} L/person/day</td>
+                <td className="text-end fw-semibold">{CAMPUS_AUDIT_PROFILE.demand.institutionalDemandLitresPerDay.toLocaleString()} L/day</td>
+              </tr>
+              <tr>
+                <th scope="row">Residential (hostel residents and resident faculty)</th>
+                <td className="text-end">{CAMPUS_AUDIT_PROFILE.demand.residentialPopulation.toLocaleString()}</td>
+                <td className="text-end">{CAMPUS_AUDIT_PROFILE.demand.residentialLitresPerCapitaPerDay} L/person/day</td>
+                <td className="text-end fw-semibold">{CAMPUS_AUDIT_PROFILE.demand.residentialDemandLitresPerDay.toLocaleString()} L/day</td>
+              </tr>
+              <tr className="table-primary">
+                <th scope="row" colSpan="3">Total baseline campus demand</th>
+                <td className="text-end fw-bold">{CAMPUS_AUDIT_PROFILE.baselineDemandLitresPerDay.toLocaleString()} L/day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       {/* ── USER & AUDITOR IDENTIFICATION BANNER ── */}
       <div className="dash-card mb-4" style={{
         background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%)',

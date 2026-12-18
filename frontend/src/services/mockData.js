@@ -1,15 +1,32 @@
 // Authentic Aditya University College Campus Dataset for Smart WaterGuard AI (Strictly College Campus & Blocks — No Hostels)
 // Sourced from Official Aditya University Campus Infrastructure & Water Sink Points Audit
 
+const CAMPUS_DEMOGRAPHICS = {
+  dayScholars: 19600,
+  commutingStaffAndFaculty: 1100,
+  hostelStaffAndStudents: 4900,
+  residentialFacultyFamilies: 50,
+};
+
+const INSTITUTIONAL_POPULATION =
+  CAMPUS_DEMOGRAPHICS.dayScholars + CAMPUS_DEMOGRAPHICS.commutingStaffAndFaculty;
+const RESIDENTIAL_POPULATION =
+  CAMPUS_DEMOGRAPHICS.hostelStaffAndStudents + CAMPUS_DEMOGRAPHICS.residentialFacultyFamilies;
+const INSTITUTIONAL_DEMAND_LPD = INSTITUTIONAL_POPULATION * 45;
+const RESIDENTIAL_DEMAND_LPD = RESIDENTIAL_POPULATION * 135;
+
 export const CAMPUS_AUDIT_PROFILE = {
-  population: 25650,
-  demographics: {
-    dayScholars: 19600,
-    commutingStaffAndFaculty: 1100,
-    hostelStaffAndStudents: 4900,
-    residentialFacultyFamilies: 50,
+  population: INSTITUTIONAL_POPULATION + RESIDENTIAL_POPULATION,
+  demographics: CAMPUS_DEMOGRAPHICS,
+  demand: {
+    institutionalPopulation: INSTITUTIONAL_POPULATION,
+    institutionalLitresPerCapitaPerDay: 45,
+    institutionalDemandLitresPerDay: INSTITUTIONAL_DEMAND_LPD,
+    residentialPopulation: RESIDENTIAL_POPULATION,
+    residentialLitresPerCapitaPerDay: 135,
+    residentialDemandLitresPerDay: RESIDENTIAL_DEMAND_LPD,
   },
-  baselineDemandLitresPerDay: 1599750,
+  baselineDemandLitresPerDay: INSTITUTIONAL_DEMAND_LPD + RESIDENTIAL_DEMAND_LPD,
   wastewaterGenerationLitresPerDay: 1280000,
   landscapingDemandLitresPerDay: 1270000,
   auditedSinkPoints: 210,
