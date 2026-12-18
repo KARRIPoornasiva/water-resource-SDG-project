@@ -3,7 +3,7 @@ import {
   FileSpreadsheet, FileText, Download, Calendar, Filter, CheckCircle2,
   Award, ShieldCheck, UserCheck, Hash, QrCode, Printer, Stamp,
   Building2, Home, Droplets, Sparkles, AlertTriangle, Layers,
-  TrendingUp, TrendingDown, Check, Search, ShieldAlert, Cpu
+  TrendingUp, TrendingDown, Check, Search, ShieldAlert, Cpu, CloudRain
 } from 'lucide-react';
 import {
   BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid,
@@ -285,6 +285,49 @@ const ReportsPage = () => {
                   {index + 1}
                 </span>
                 <span className="text-dark" style={{ fontSize: '0.78rem', lineHeight: 1.65 }}>{objective}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── 2.1 GEOGRAPHY AND CLIMATE CONTEXT ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <CloudRain className="text-primary" size={20} />
+          2.1 Geography and Climate Context
+        </h5>
+        <p className="text-dark mb-0" style={{ fontSize: '0.82rem', lineHeight: 1.75 }}>
+          Aditya University is located centrally between Kakinada and Rajahmundry in the Gandepalli Mandal
+          of Andhra Pradesh. The tropical wet and dry climate heavily influences the university water
+          architecture due to high summer temperatures and distinct monsoon seasons. This dictates a
+          substantial demand for landscaping irrigation and presents a major opportunity for monsoon
+          rainwater harvesting.
+        </p>
+      </div>
+
+      {/* ── 2.2 POPULATION DEMOGRAPHICS ── */}
+      <div className="dash-card mb-4">
+        <h5 className="dash-card-title mb-3">
+          <UserCheck className="text-primary" size={20} />
+          2.2 Population Demographics
+        </h5>
+        <p className="text-muted mb-3" style={{ fontSize: '0.78rem', lineHeight: 1.7 }}>
+          The campus sustains a daily population of 25,650 individuals. The exact demographic breakdown
+          used to establish daily operational water requirements is summarized below.
+        </p>
+        <div className="row g-2">
+          {[
+            ['Day Scholars', CAMPUS_AUDIT_PROFILE.demographics.dayScholars],
+            ['Commuting Staff and Faculty', CAMPUS_AUDIT_PROFILE.demographics.commutingStaffAndFaculty],
+            ['Hostel Staff and Students', CAMPUS_AUDIT_PROFILE.demographics.hostelStaffAndStudents],
+            ['Resident Faculty Families', CAMPUS_AUDIT_PROFILE.demographics.residentialFacultyFamilies],
+          ].map(([label, value]) => (
+            <div className="col-6 col-xl-3" key={label}>
+              <div className="p-3 rounded-3 border bg-light h-100">
+                <div className="text-muted" style={{ fontSize: '0.68rem' }}>{label}</div>
+                <div className="fw-bold text-dark font-display fs-5 mt-1">{value.toLocaleString()}</div>
+                <div className="text-muted" style={{ fontSize: '0.66rem' }}>active individuals</div>
               </div>
             </div>
           ))}

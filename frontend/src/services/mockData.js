@@ -3,6 +3,12 @@
 
 export const CAMPUS_AUDIT_PROFILE = {
   population: 25650,
+  demographics: {
+    dayScholars: 19600,
+    commutingStaffAndFaculty: 1100,
+    hostelStaffAndStudents: 4900,
+    residentialFacultyFamilies: 50,
+  },
   baselineDemandLitresPerDay: 1599750,
   wastewaterGenerationLitresPerDay: 1280000,
   landscapingDemandLitresPerDay: 1270000,
