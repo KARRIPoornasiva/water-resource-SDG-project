@@ -184,6 +184,41 @@ const ReportsPage = () => {
         </div>
       )}
 
+      {/* ── PREAMBLE & ACKNOWLEDGMENTS ── */}
+      <div className="dash-card mb-4" style={{
+        border: '1px solid rgba(2, 132, 199, 0.18)',
+        background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.035) 0%, rgba(16, 185, 129, 0.025) 100%)'
+      }}>
+        <h5 className="dash-card-title mb-3">
+          <ShieldCheck className="text-primary" size={20} />
+          Preamble and Acknowledgments
+        </h5>
+
+        <div className="row g-3">
+          <div className="col-12 col-lg-7">
+            <p className="text-dark mb-0" style={{ fontSize: '0.82rem', lineHeight: 1.75 }}>
+              Aditya University recognizes that sustainable resource management is the cornerstone of modern
+              engineering and institutional operation. In alignment with the United Nations Sustainable
+              Development Goal 6 for Clean Water and Sanitation, the university has undertaken this comprehensive
+              water audit to systematically evaluate, quantify, and optimize its water consumption across its
+              180-acre campus.
+            </p>
+          </div>
+          <div className="col-12 col-lg-5">
+            <div className="p-3 h-100 rounded-3 bg-white border">
+              <div className="fw-bold text-dark mb-2" style={{ fontSize: '0.82rem' }}>
+                Acknowledgments
+              </div>
+              <p className="text-muted mb-0" style={{ fontSize: '0.78rem', lineHeight: 1.7 }}>
+                The audit team extends its gratitude to the university administration, the maintenance department,
+                and the engineering personnel who assisted in the data collection, infrastructure diagnostics,
+                and population mapping required to compile this audit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* ── USER & AUDITOR IDENTIFICATION BANNER ── */}
       <div className="dash-card mb-4" style={{
         background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%)',
