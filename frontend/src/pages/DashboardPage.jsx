@@ -100,9 +100,6 @@ const DashboardPage = ({ onOpenSimulator }) => {
 
   return (
     <div className="page-container">
-      {/* ── AI Intelligence Hub & Audit Analysis ──────────── */}
-      <AIModelsHub />
-
       {/* ── Premium Hero Banner ───────────────────────────── */}
       <div className="dashboard-hero animate-fade-in">
         <div className="d-flex flex-wrap justify-content-between align-items-start gap-3 position-relative" style={{ zIndex: 2 }}>
@@ -171,6 +168,9 @@ const DashboardPage = ({ onOpenSimulator }) => {
 
       {/* ── KPI Cards Grid ────────────────────────────────── */}
       <KpiCards />
+
+      {/* ── AI Intelligence Hub & Audit Analysis ──────────── */}
+      <AIModelsHub />
 
       {/* ── Section Divider: Leak Detection ───────────────── */}
       <div className="section-divider">
