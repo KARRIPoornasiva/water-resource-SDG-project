@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import {
+  CAMPUS_AUDIT_PROFILE,
   initialBlocks,
   initialTanks,
   initialLeakAlert,
@@ -39,7 +40,7 @@ export const SimulatorProvider = ({ children }) => {
   const [livePulseTimestamp, setLivePulseTimestamp] = useState(new Date());
 
   // KPI calculations derived from state
-  const totalConsumptionToday = blocks.reduce((acc, b) => acc + b.currentConsumption, 0);
+  const totalConsumptionToday = CAMPUS_AUDIT_PROFILE.baselineDemandLitresPerDay;
   const totalRecycledWater = stpData.treatedWaterLpd;
   const totalWaterSaved = maintenanceTickets
     .filter(t => t.waterSavedAfterRepair)

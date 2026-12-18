@@ -1,6 +1,17 @@
 // Authentic Aditya University College Campus Dataset for Smart WaterGuard AI (Strictly College Campus & Blocks — No Hostels)
 // Sourced from Official Aditya University Campus Infrastructure & Water Sink Points Audit
 
+export const CAMPUS_AUDIT_PROFILE = {
+  population: 25650,
+  baselineDemandLitresPerDay: 1599750,
+  wastewaterGenerationLitresPerDay: 1280000,
+  landscapingDemandLitresPerDay: 1270000,
+  auditedSinkPoints: 210,
+  campusBuildingCount: 17,
+  stpCapacityLitresPerDay: 1250000,
+  rainwaterCatchmentSqMeters: 51986,
+};
+
 export const initialBlocks = [
   {
     id: "bldg-bhaskar",
@@ -578,14 +589,14 @@ export const initialMaintenanceTickets = [
 ];
 
 export const initialSTPData = {
-  inletFlowLpd: 780000,
-  treatedWaterLpd: 650000,
+  inletFlowLpd: CAMPUS_AUDIT_PROFILE.wastewaterGenerationLitresPerDay,
+  treatedWaterLpd: CAMPUS_AUDIT_PROFILE.stpCapacityLitresPerDay,
   distribution: {
-    gardening: 280000,
-    toiletFlushing: 220000,
-    busWashing: 75000,
-    roadCleaning: 50000,
-    otherNonPotable: 25000,
+    gardening: 550000,
+    toiletFlushing: 300000,
+    busWashing: 150000,
+    roadCleaning: 150000,
+    otherNonPotable: 100000,
   },
   efficiencyPct: 94.2,
   bodLevel: 8.5,
@@ -607,11 +618,11 @@ export const initialSTPData = {
     status: "Automated Booster Feed",
   },
   distributionStreams: [
-    { name: "Gardens & Botanical Lawns", shortCode: "Gardens", volume: 280000, percent: 43.1, color: "#10B981", icon: "Trees", useCase: "Sub-surface drip & quadrangle sprinklers" },
-    { name: "Academic & Hostel Toilet Flushing", shortCode: "Toilets", volume: 220000, percent: 33.8, color: "#0284C7", icon: "Droplets", useCase: "Dual-plumbed gravity flush lines" },
-    { name: "College Bus Fleet Washing", shortCode: "Bus Wash", volume: 75000, percent: 11.5, color: "#06B6D4", icon: "Bus", useCase: "140 campus transit buses sanitized daily" },
-    { name: "Perimeter Road Cleaning & Dust", shortCode: "Roads", volume: 50000, percent: 7.7, color: "#F59E0B", icon: "Compass", useCase: "Mechanical road washdown trucks" },
-    { name: "Campus Construction & Civil Curing", shortCode: "Construction", volume: 25000, percent: 3.8, color: "#8B5CF6", icon: "Building", useCase: "Slab curing and masonry works" },
+    { name: "Gardens & Botanical Lawns", shortCode: "Gardens", volume: 550000, percent: 44.0, color: "#10B981", icon: "Trees", useCase: "Sub-surface drip & quadrangle sprinklers" },
+    { name: "Academic & Hostel Toilet Flushing", shortCode: "Toilets", volume: 300000, percent: 24.0, color: "#0284C7", icon: "Droplets", useCase: "Dual-plumbed gravity flush lines" },
+    { name: "College Bus Fleet Washing", shortCode: "Bus Wash", volume: 150000, percent: 12.0, color: "#06B6D4", icon: "Bus", useCase: "Campus transit fleet sanitized daily" },
+    { name: "Perimeter Road Cleaning & Dust", shortCode: "Roads", volume: 150000, percent: 12.0, color: "#F59E0B", icon: "Compass", useCase: "Mechanical road washdown trucks" },
+    { name: "Campus Construction & Civil Curing", shortCode: "Construction", volume: 100000, percent: 8.0, color: "#8B5CF6", icon: "Building", useCase: "Slab curing and masonry works" },
   ],
   hourlyFlowTrend: [
     { time: "06:00", inflowLph: 24000, treatedLph: 20000, recycledLph: 18000 },
@@ -644,7 +655,7 @@ export const initialSTPData = {
     { step: 6, name: "Ozonation & Online UV Sterilization", type: "Disinfection", desc: "Germicidal ultraviolet radiation eliminates pathogenic coliforms.", efficiency: ">99.9% Pathogens Killed", retention: "Inline Flow", status: "Sterilizing" },
   ],
   sustainabilityImpact: {
-    groundwaterSavedLpd: 650000,
+    groundwaterSavedLpd: 1250000,
     monthlyCostSavingInr: 520000,
     annualWaterRecycledML: 237.25,
     co2AvoidedKgPerDay: 310,
@@ -697,9 +708,9 @@ export const initialROData = {
 
 export const initialRainwaterData = {
   currentRainfallMm: 42.5,
-  catchmentAreaSqMeters: 52000, // Total roof catchment area across Aditya University Bhavans
+  catchmentAreaSqMeters: CAMPUS_AUDIT_PROFILE.rainwaterCatchmentSqMeters,
   runoffCoefficient: 0.85,
-  estimatedHarvestLitres: 1878500, // 42.5 * 52000 * 0.85
+  estimatedHarvestLitres: 1877986,
   storedWaterLitres: 1450000,
   usedWaterLitres: 428500,
   availableStorageLitres: 850000,
@@ -929,10 +940,10 @@ export const timeseries24hData = [
 
 export const timeseries7dData = [
   { time: "Mon", actual: 1380000, expected: 1350000, simulated: 1380000 },
-  { time: "Tue", actual: 1420000, expected: 1360000, simulated: 1420000 },
+  { time: "Tue", actual: 1599750, expected: 1599750, simulated: 1599750 },
   { time: "Wed", actual: 1450000, expected: 1370000, simulated: 1450000 },
   { time: "Thu", actual: 1410000, expected: 1360000, simulated: 1410000 },
-  { time: "Fri", actual: 1420000, expected: 1350000, simulated: 1420000 },
+  { time: "Fri", actual: 1599750, expected: 1599750, simulated: 1599750 },
   { time: "Sat", actual: 480000, expected: 450000, simulated: 480000 },
   { time: "Sun", actual: 310000, expected: 300000, simulated: 310000 },
 ];

@@ -174,7 +174,7 @@ const waterProblems = [
     iconBg: 'rgba(20,184,166,0.1)',
     iconColor: '#0D9488',
     description:
-      'STP inlet: 780,000 L/day, treated output: 650,000 L/day. 130,000 L lost in treatment inefficiency, sludge, and bypass. BOD level 8.5 mg/L (target <10) — tertiary stage underperforming.',
+      'STP inlet: 1,280,000 L/day, treated output: 1,250,000 L/day. 30,000 L/day is assigned to sludge, bypass, and process losses. BOD level 8.5 mg/L (target <10).',
     realWorldCauses: [
       'Aeration tank DO (dissolved oxygen) drop below 2 mg/L during peak inflow',
       'Filter media in tertiary polishing stage requires backwash/replacement',

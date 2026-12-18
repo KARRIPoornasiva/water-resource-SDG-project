@@ -12,6 +12,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useSimulator } from '../context/SimulatorContext';
 import { useAuth } from '../context/AuthContext';
+import { CAMPUS_AUDIT_PROFILE } from '../services/mockData';
 
 /* ─── Available Report Types ─── */
 const REPORT_TYPES = [
@@ -38,7 +39,7 @@ const WATER_BALANCE_DATA = [
 /* ─── SDG 6 Indicator Progress ─── */
 const SDG_COMPLIANCE = [
   { goal: 'SDG 6.1 Safe Drinking Water', score: 100, target: 100, status: 'Exceeded', note: '28 UV+RO stations certified 0.0 NTU' },
-  { goal: 'SDG 6.3 Wastewater Recycling', score: 94.2, target: 80, status: 'Exceeded', note: '650,000 L/day biological MBBR treatment' },
+  { goal: 'SDG 6.3 Wastewater Recycling', score: 97.7, target: 80, status: 'Exceeded', note: '1.25 MLD planned biological MBBR treatment' },
   { goal: 'SDG 6.4 Water-Use Efficiency', score: 91.5, target: 85, status: 'Compliant', note: 'Per-capita campus consumption < 135 L' },
   { goal: 'SDG 6.6 Aquifer Protection', score: 88.0, target: 75, status: 'Compliant', note: 'Groundwater recharge pits active at 7 bhavans' },
 ];
@@ -99,7 +100,7 @@ const ReportsPage = () => {
   const totalActual = blocks.reduce((acc, b) => acc + b.currentConsumption, 0);
   const totalExpected = blocks.reduce((acc, b) => acc + b.expectedConsumption, 0);
   const totalVariance = totalActual - totalExpected;
-  const totalRecycled = stpData?.treatedWaterLpd || 650000;
+  const totalRecycled = stpData?.treatedWaterLpd || 1250000;
 
   // Filtered block records
   const filteredBlocks = useMemo(() => {
@@ -214,6 +215,33 @@ const ReportsPage = () => {
                 and the engineering personnel who assisted in the data collection, infrastructure diagnostics,
                 and population mapping required to compile this audit.
               </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="row g-2 mt-3">
+          <div className="col-6 col-md-3">
+            <div className="p-2 rounded-3 bg-white border text-center h-100">
+              <div className="text-muted" style={{ fontSize: '0.68rem' }}>Campus Population</div>
+              <div className="fw-bold text-dark font-display">{CAMPUS_AUDIT_PROFILE.population.toLocaleString()} people</div>
+            </div>
+          </div>
+          <div className="col-6 col-md-3">
+            <div className="p-2 rounded-3 bg-white border text-center h-100">
+              <div className="text-muted" style={{ fontSize: '0.68rem' }}>Baseline Water Demand</div>
+              <div className="fw-bold text-primary font-display">1.60 MLD</div>
+            </div>
+          </div>
+          <div className="col-6 col-md-3">
+            <div className="p-2 rounded-3 bg-white border text-center h-100">
+              <div className="text-muted" style={{ fontSize: '0.68rem' }}>Estimated Wastewater</div>
+              <div className="fw-bold text-info font-display">1.28 MLD</div>
+            </div>
+          </div>
+          <div className="col-6 col-md-3">
+            <div className="p-2 rounded-3 bg-white border text-center h-100">
+              <div className="text-muted" style={{ fontSize: '0.68rem' }}>Rainwater Catchment</div>
+              <div className="fw-bold text-success font-display">{CAMPUS_AUDIT_PROFILE.rainwaterCatchmentSqMeters.toLocaleString()} m²</div>
             </div>
           </div>
         </div>

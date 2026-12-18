@@ -81,7 +81,7 @@ const STPGraphicalAnalysis = () => {
   const [allocationPreset, setAllocationPreset] = useState('STANDARD');
 
   const inletFlow = stpData?.inletFlowLpd || 780000;
-  const treatedWater = stpData?.treatedWaterLpd || 650000;
+  const treatedWater = stpData?.treatedWaterLpd || 1250000;
   const efficiency = stpData?.efficiencyPct || 94.2;
   const bod = stpData?.bodLevel || 8.5;
   const cod = stpData?.codLevel || 32.0;
@@ -107,7 +107,7 @@ const STPGraphicalAnalysis = () => {
     status: 'Automated Booster Feed',
   };
   const sustainability = stpData?.sustainabilityImpact || {
-    groundwaterSavedLpd: 650000,
+    groundwaterSavedLpd: 1250000,
     monthlyCostSavingInr: 520000,
     co2AvoidedKgPerDay: 310,
     cpcbComplianceStatus: '100% CPCB Grade-A Non-Potable Certified',
@@ -747,7 +747,7 @@ const STPGraphicalAnalysis = () => {
           <div className="col-12 col-md-3">
             <span className="text-muted fs-7 d-block">Groundwater Conserved</span>
             <strong className="text-teal font-display fs-5" style={{ color: '#0F766E' }}>
-              650,000 L / Day
+              1,250,000 L / Day
             </strong>
           </div>
           <div className="col-12 col-md-3">

@@ -56,7 +56,7 @@ const KpiCards = () => {
       label: "Today's Consumption",
       icon: Droplets,
       tone: 'water',
-      value: formatConsumption(totalConsumptionToday || 1420000),
+      value: formatConsumption(totalConsumptionToday || 1599750),
       trend: {
         direction: 'down',
         tone: 'success',
@@ -76,7 +76,7 @@ const KpiCards = () => {
       label: 'Recycled Water',
       icon: Recycle,
       tone: 'recycled',
-      value: `${(totalRecycledWater || 650000).toLocaleString()} L`,
+      value: `${(totalRecycledWater || 1250000).toLocaleString()} L`,
       trend: {
         tone: 'info',
         label: 'STP Reuse:',

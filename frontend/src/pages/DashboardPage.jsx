@@ -60,13 +60,13 @@ const DashboardPage = ({ onOpenSimulator }) => {
     { 
       icon: Waves, 
       label: 'Total Flow Today', 
-      value: `${((totalConsumptionToday || 1420000) / 1000000).toFixed(2)} ML`,
+      value: `${((totalConsumptionToday || 1599750) / 1000000).toFixed(2)} ML`,
       color: '#38BDF8'
     },
     { 
       icon: Recycle, 
       label: 'Recycled', 
-      value: `${((totalRecycledWater || 650000) / 1000).toFixed(0)}K L`,
+      value: `${((totalRecycledWater || 1250000) / 1000).toFixed(0)}K L`,
       color: '#2DD4BF'
     },
     { 
@@ -84,7 +84,7 @@ const DashboardPage = ({ onOpenSimulator }) => {
     { 
       icon: CloudRain, 
       label: 'Rain Harvest', 
-      value: `${((rainwaterData?.estimatedHarvestLitres || 1878500) / 1000000).toFixed(2)} ML`,
+      value: `${((rainwaterData?.estimatedHarvestLitres || 1877986) / 1000000).toFixed(2)} ML`,
       color: '#38BDF8'
     },
     { 

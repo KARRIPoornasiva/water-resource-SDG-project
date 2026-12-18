@@ -85,7 +85,7 @@ const BorewellsPumpsIntegration = () => {
     .reduce((acc, p) => acc + p.powerKw, 0);
 
   // Overall campus balance
-  const totalCampusDemand = 1420000;
+  const totalCampusDemand = 1599750;
   const bwShareTotalPct = ((totalExtractedLitres / totalCampusDemand) * 100).toFixed(1);
   const blockConsumptionLitres = totalConsumptionToday || 182240;
   const bwShareBlockPct = ((totalExtractedLitres / blockConsumptionLitres) * 100).toFixed(1);
@@ -512,7 +512,7 @@ const BorewellsPumpsIntegration = () => {
                   <div className="p-3 bg-light rounded-3 border">
                     <div className="d-flex justify-content-between align-items-center mb-1 fs-7">
                       <span className="fw-bold text-dark">♻️ STP Recycled Non-Potable Water</span>
-                      <strong className="text-success">650,000 L (45.8%)</strong>
+                      <strong className="text-success">1,250,000 L (78.1%)</strong>
                     </div>
                     <div className="progress mb-1" style={{ height: 8 }}>
                       <div className="progress-bar bg-success" style={{ width: '45.8%' }}></div>
@@ -541,7 +541,7 @@ const BorewellsPumpsIntegration = () => {
               <div className="col-12 col-md-6">
                 <div className="p-4 bg-light rounded-4 border text-center">
                   <span className="badge bg-primary text-white px-3 py-1.5 fw-bold mb-2">CAMPUS WATER BALANCE</span>
-                  <h3 className="fw-bold font-display text-dark mb-1">1,420,000 L</h3>
+                  <h3 className="fw-bold font-display text-dark mb-1">1,599,750 L</h3>
                   <div className="text-muted fs-7 mb-3">Total Campus Daily Water Demand (Metered Academic Blocks: {blockConsumptionLitres.toLocaleString()} L)</div>
 
                   <div className="p-3 bg-white rounded-3 border text-start fs-7">

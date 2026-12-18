@@ -89,11 +89,11 @@ const RainwaterHarvestingAnalysis = () => {
 
   // Local what-if simulator state
   const [simRainfallMm, setSimRainfallMm] = useState(rainwaterData?.currentRainfallMm || 42.5);
-  const [simCatchmentArea, setSimCatchmentArea] = useState(rainwaterData?.catchmentAreaSqMeters || 52000);
+  const [simCatchmentArea, setSimCatchmentArea] = useState(rainwaterData?.catchmentAreaSqMeters || 51986);
   const [simRunoffCoeff, setSimRunoffCoeff] = useState(rainwaterData?.runoffCoefficient || 0.85);
 
   const rainfallMm = rainwaterData?.currentRainfallMm || 42.5;
-  const catchmentArea = rainwaterData?.catchmentAreaSqMeters || 52000;
+  const catchmentArea = rainwaterData?.catchmentAreaSqMeters || 51986;
   const runoffCoeff = rainwaterData?.runoffCoefficient || 0.85;
   const storedWater = rainwaterData?.storedWaterLitres || 1450000;
   const availableBuffer = rainwaterData?.availableStorageLitres || 850000;
@@ -116,7 +116,7 @@ const RainwaterHarvestingAnalysis = () => {
   // What-if simulated yield
   const simYieldLitres = Math.round(simRainfallMm * simCatchmentArea * simRunoffCoeff);
   const simYieldML = (simYieldLitres / 1000000).toFixed(2);
-  const dailyCampusDemand = totalConsumptionToday || 1420000;
+  const dailyCampusDemand = totalConsumptionToday || 1599750;
   const selfSufficiencyDays = (simYieldLitres / dailyCampusDemand).toFixed(1);
   const energyKwhSaved = Math.round(simYieldLitres / 2000);
   const costSavingsInr = Math.round(energyKwhSaved * 8);
@@ -598,7 +598,7 @@ const RainwaterHarvestingAnalysis = () => {
                       className="btn btn-sm btn-link text-muted p-0 fs-7"
                       onClick={() => {
                         setSimRainfallMm(42.5);
-                        setSimCatchmentArea(52000);
+                        setSimCatchmentArea(51986);
                         setSimRunoffCoeff(0.85);
                       }}
                     >
